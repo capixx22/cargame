@@ -1,0 +1,9 @@
+{
+  "name": "elsewhere-classic",
+  "productName": "Elsewhere Classic",
+  "version": "1.0.0",
+  "description": "Endless generative driving for low-memory machines",
+  "main": "main.js",
+  "author": "Elsewhere",
+  "license": "MIT"
+}

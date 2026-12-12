@@ -1,0 +1,93 @@
+# Elsewhere
+
+An endless driving game where the world is generated the moment you arrive.
+New terrain, new colours, new name, every time.
+
+Two engines, so it runs on an old Android tablet as well as a desktop:
+
+- **Elsewhere** — full 3D, seeded heightfields, chunked terrain, procedural
+  trees and boulders, animated water, drifting, dust, minimap. Needs WebGL2.
+- **Elsewhere Classic** — light 2.5D racer in plain ES5 on canvas 2D. No WebGL,
+  no WebAssembly, no network, no dependencies. Runs on Android 4 and Windows XP.
+
+| Full 3D | Classic |
+| --- | --- |
+| ![The 3D world on a phone](docs/title-3d.jpg) | ![The Classic world on a phone](docs/title-classic.jpg) |
+| ![Driving through generated terrain](docs/driving-3d.jpg) | ![Driving in Classic](docs/driving-classic.jpg) |
+
+The world is **procedurally generated, not painted by a model at runtime**. A
+seed picks the terrain shape, biome palette, sky, fog, props and world name, so
+the same seed always rebuilds the same place and a new seed is always somewhere
+new.
+
+## Play
+
+```sh
+bun install
+bun run dev     # http://localhost:3000       full 3D
+                # http://localhost:3000/light/index.html   Classic
+```
+
+Controls: hold **Gas**, steer with the arrows or the left/right half of the
+screen, **Brake** to reverse, **Drift** for a handbrake slide. Keyboard: WASD or
+arrows, space to drift, `M` mutes, `Esc` pauses. Follow the glowing signals.
+
+## Downloads
+
+| Build | Needs | Files |
+| --- | --- | --- |
+| `Elsewhere-Full-3D.apk` | Android 7.0+ with WebGL2 | in `release/` |
+| `Elsewhere-Classic-Android4.apk` | Android 4.0.3+ | in `release/` |
+| `Elsewhere-Windows-x64.zip` | Windows 7+, 64-bit | build to get it |
+| `Elsewhere-Classic-Windows-XP.zip` | Windows XP+, 1 GB RAM | build to get it |
+| `Elsewhere-Linux-x64.AppImage` | Debian 10+ x86-64 | build to get it |
+| `Elsewhere-Classic-Linux.AppImage` | older / 2 GB RAM Debian | build to get it |
+
+The Android builds bundle the same web game and serve it from a tiny loopback
+server inside the app. The full APK detects a missing WebGL2 context and offers
+the bundled Classic edition instead of showing a black screen.
+
+Large installers are deliberately **not committed** (GitHub payload limits and
+repo size). Attach them to a GitHub Release; see `PUSH-TO-GITHUB.md`.
+
+## Build
+
+```sh
+scripts/fetch-tools.sh     # pinned + checksummed tools into ~/.cache/elsewhere-tools
+bun run build              # web bundle
+scripts/build-apk.sh       # both APKs -> release/
+scripts/build-desktop.sh   # 4 desktop artifacts -> release/
+scripts/build-all.sh       # everything
+```
+
+Desktop builds use Electron 22 (last Windows 7-compatible line). The XP build
+uses NW.js 0.12 / Chromium 41. Staging happens in `/tmp/elsewhere-build` so the
+project stays small.
+
+## Layout
+
+```
+src/                3D game: world generation, car physics, sky, HUD
+light/              Classic game: one HTML file and one ES5 script
+native/android/     Java WebView wrapper (full and light manifests)
+native/electron/    desktop wrappers
+native/nw/          XP wrapper
+scripts/            tool bootstrap and build scripts
+docs/               screenshots
+```
+
+## Signing
+
+The Android builds are signed with `native/android/elsewhere.keystore`
+(password `elsewhere`) so a new APK installs over the previous one. It is
+committed on purpose — losing it means you cannot update your own install. If
+you make this repo public, anyone with it can also sign apps as this package;
+keep the repo private or remove the key if that matters to you:
+
+```sh
+git rm --cached native/android/elsewhere.keystore
+```
+
+## Licence
+
+No licence is set, so all rights are reserved. Say the word if you want MIT.
