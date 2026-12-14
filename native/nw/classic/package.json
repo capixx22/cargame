@@ -1,0 +1,14 @@
+{
+  "name": "elsewhere-classic",
+  "version": "1.0.0",
+  "main": "index.html",
+  "window": {
+    "title": "Elsewhere Classic",
+    "width": 1024,
+    "height": 640,
+    "min_width": 480,
+    "min_height": 320,
+    "icon": "icon.png"
+  },
+  "chromium-args": "--disable-gpu-compositing --disable-dev-shm-usage"
+}

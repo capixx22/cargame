@@ -1,0 +1,9 @@
+{
+  "name": "elsewhere",
+  "productName": "Elsewhere",
+  "version": "1.0.0",
+  "description": "An endless generative driving world",
+  "main": "main.js",
+  "author": "Elsewhere",
+  "license": "MIT"
+}
