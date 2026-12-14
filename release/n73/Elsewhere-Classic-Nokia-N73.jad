@@ -1,0 +1,8 @@
+MIDlet-Name: Elsewhere
+MIDlet-Vendor: Elsewhere
+MIDlet-Version: 1.0
+MIDlet-1: Elsewhere, , elsewhere.ElsewhereMidlet
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0
+MIDlet-Jar-URL: Elsewhere-Classic-Nokia-N73.jar
+MIDlet-Jar-Size: 18682
